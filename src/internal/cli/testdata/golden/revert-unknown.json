@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "not_found",
+    "message": "no version, or more than one, starts with \"ffffffff\"; copy a longer hash from takes log"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "cut": "main",
+  "version": "<hash-2>",
+  "clips": [
+    {
+      "clip": "a",
+      "track": "main",
+      "in": 25,
+      "out": 75,
+      "version": "<hash-2>",
+      "author": "kim",
+      "message": "trim a",
+      "time": "<time>"
+    },
+    {
+      "clip": "b",
+      "track": "main",
+      "in": 75,
+      "out": 150,
+      "version": "<hash-1>",
+      "author": "import",
+      "message": "import timeline",
+      "time": "<time>"
+    }
+  ]
+}

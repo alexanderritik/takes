@@ -14,7 +14,12 @@ demo/run.sh
 ```
 
 `TAKES=/path/to/takes` and `MELT=/path/to/melt` pick binaries that are not
-on your `PATH`.
+on your `PATH`. To try a change to the source, build it and point the demo
+at it:
+
+```bash
+(cd src && go build -o takes ./cmd/takes) && TAKES="$PWD/src/takes" demo/run.sh
+```
 
 What happens:
 

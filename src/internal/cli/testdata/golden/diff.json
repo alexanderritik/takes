@@ -1,0 +1,17 @@
+{
+  "from": {
+    "cut": "main",
+    "version": "<hash-2>"
+  },
+  "to": {
+    "cut": "lee",
+    "version": "<hash-3>"
+  },
+  "changes": {
+    "changed": 1,
+    "total": 2,
+    "lines": [
+      "clip a in point 25 -> 50"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "invalid",
+    "message": "clip a: in (-1) must be 0 or more, and before out (75)"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "error": {
+    "code": "conflict",
+    "message": "lee conflicts with main; main is unchanged",
+    "conflicts": [
+      {
+        "kind": "property",
+        "clip": "a",
+        "property": "in",
+        "base": 0,
+        "ours": 25,
+        "theirs": 50,
+        "message": "clip a: in point changed to 25 and 50"
+      }
+    ]
+  }
+}

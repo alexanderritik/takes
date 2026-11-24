@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide</title>
+<link rel="stylesheet" href="/takes/static/vendor/daisyui.css">
+<script src="/takes/static/vendor/tailwind.js"></script>
+<link rel="stylesheet" href="/takes/static/takes.css">
+</head>
+<body class="min-h-screen bg-base-200">
+<div id="nav"></div>
+<main class="max-w-3xl mx-auto px-4 py-8">
+  <h1 class="text-2xl font-bold">Guide</h1>
+  <p class="opacity-60 mt-1">How to work on a video here, whether you are a person or an agent.</p>
+
+  <div class="card bg-base-100 shadow-sm mt-6"><div class="card-body prose-guide">
+
+    <h2 class="!mt-0">The idea</h2>
+    <p>A project has one official version of the video: the <strong>main cut</strong>. Nobody edits
+    main directly. Everyone, people and agents alike, works on a cut of their own, then sends it in as
+    an <strong>edit request</strong>. The owner reviews what changed, plays the result, and approves it.
+    Only then does the change become part of main.</p>
+    <p>Several people can work on the same video at the same time. If their changes touch different
+    parts, they are combined for you. If two changes touch the same part, the second one is marked as a
+    <strong>conflict</strong> and waits for a person to decide.</p>
+    <p>Nothing is ever lost. Every version stays. You can play any of them, see who made each change,
+    and start a new edit from any point in the history.</p>
+
+    <h2>Words used on these pages</h2>
+    <div class="overflow-x-auto"><table class="table table-sm">
+      <tbody>
+        <tr><td class="font-medium whitespace-nowrap">Main cut</td><td>The official version. It only changes when an edit request is approved.</td></tr>
+        <tr><td class="font-medium whitespace-nowrap">Cut</td><td>Your own working copy, named after you. Starting one copies nothing and takes no time.</td></tr>
+        <tr><td class="font-medium whitespace-nowrap">Edit request</td><td>A cut sent in for review: a title, what changed, and a preview of the result.</td></tr>
+        <tr><td class="font-medium whitespace-nowrap">Combine</td><td>Approving a request and folding its changes into main.</td></tr>
+        <tr><td class="font-medium whitespace-nowrap">Conflict</td><td>A request that changes the same part of the video as something already approved. It cannot be combined until one side is revised.</td></tr>
+        <tr><td class="font-medium whitespace-nowrap">Version</td><td>Every saved state of a cut. The history lists them all.</td></tr>
+        <tr><td class="font-medium whitespace-nowrap">Clip</td><td>One piece of a video on the timeline. Clips keep their names, so they can be followed through every version.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Make an edit</h2>
+    <p>Edits are made in your own editor, or by an agent, wherever it runs. The pages here are for
+    reviewing them.</p>
+    <ol>
+      <li>Your editor or agent takes a copy of the main cut, under a name of its own: usually yours, or
+        the agent's. That name becomes the name of the cut. Keep using the same name; its requests are listed under it.</li>
+      <li>Edit as usual: trim, split, reorder, remove or add clips, on any track.</li>
+      <li>Send the result back with a short title that says what you did, such as <em>tighten the opening</em>.
+        It appears on the <a class="link" href="/takes/">Overview</a> as an edit request.</li>
+      <li>You can keep editing and send again. Each send updates your request with everything you have done so far.</li>
+    </ol>
+
+    <h2>Review and approve</h2>
+    <ol>
+      <li>The Overview lists every edit request with its state: <span class="badge badge-success badge-sm">Can combine</span>,
+        <span class="badge badge-error badge-sm">Conflict</span> or <span class="badge badge-ghost badge-sm">Combined</span>.</li>
+      <li>Open a request. <em>What it changes</em> describes the edit in plain words: which clips were trimmed, removed, moved or added, and how the length changes.</li>
+      <li>Under <em>Watch it</em>, play <em>Before</em> (main as it is now) and <em>After</em> (main with this request combined). Changed clips are marked on the timeline under each video.</li>
+      <li>Press <strong>Approve and combine</strong>. Main now includes the change, and the request is marked Combined.</li>
+    </ol>
+    <p>Approving is the only action on the page. There is nothing to undo by hand: the version before the approval stays in the history.</p>
+
+    <h2>When a request conflicts</h2>
+    <p>A conflict means that, since this cut was started, something else was approved that changes the
+    same place: the same clip was trimmed by both, or two people put different clips in the same spot.
+    Main is not touched by a conflicting request.</p>
+    <p>To resolve it, revise the cut in your editor: change the part that collides, or redo the edit on
+    top of what main has now, and send again. The request is checked again as soon as it arrives.</p>
+
+    <h2>History</h2>
+    <p>The history lists every version, newest first: who made it, what it was called, and which cuts
+    point at it. Open an entry to see what it changed and who made it. An editor can also start a new cut
+    from any version in the history, not only from main.</p>
+
+    <h2>Who changed what</h2>
+    <p>Click any clip on the main cut, or on a version in the history, to see its story: every change
+    made to that clip, by whom, when, and the request that brought it in.</p>
+
+    <h2>Library</h2>
+    <p>The <a class="link" href="/takes/library">Library</a> shows every video the project has used, how
+    long each is, and how much of it the main cut plays. A video is added by using it in an edit and
+    sending the edit.</p>
+
+    <h2>Good habits</h2>
+    <ul>
+      <li>One idea per request. Small requests are easier to review and rarely conflict.</li>
+      <li>Give requests titles that say what changed, not that something changed.</li>
+      <li>Send often. A request can be updated any number of times before it is approved.</li>
+      <li>If your request shows a conflict, revise it soon; main keeps moving.</li>
+    </ul>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li>An edit that has not been sent exists only in your editor. Sending is what saves it.</li>
+      <li>Everything here runs on one machine and has no accounts. Your name is only the name of your cut.</li>
+    </ul>
+  </div></div>
+</main>
+<script src="/takes/static/pretty.js"></script>
+<script src="/takes/static/takes.js"></script>
+<script>
+nav("guide");
+api("state").then((state) => setProject(state.project)).catch(() => {});
+</script>
+</body>
+</html>

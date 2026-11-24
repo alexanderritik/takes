@@ -1,0 +1,24 @@
+{
+  "cut": "main",
+  "clip": "a",
+  "changes": [
+    {
+      "version": "<hash-2>",
+      "author": "kim",
+      "message": "trim a",
+      "time": "<time>",
+      "what": [
+        "clip a in point 0 -> 25"
+      ]
+    },
+    {
+      "version": "<hash-1>",
+      "author": "import",
+      "message": "import timeline",
+      "time": "<time>",
+      "what": [
+        "clip a imported"
+      ]
+    }
+  ]
+}

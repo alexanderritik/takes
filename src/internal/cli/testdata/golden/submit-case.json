@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "invalid",
+    "message": "there is already a cut named lee; names that differ only in case are one file on macOS and Windows"
+  }
+}

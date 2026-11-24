@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "stale_base",
+    "message": "cut lee is at <hash-3:8> but this edit started from <hash-1:8>; check out lee again, or check out main and redo the edit on top of it"
+  }
+}

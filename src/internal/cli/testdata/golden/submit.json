@@ -1,0 +1,14 @@
+{
+  "cut": "kim",
+  "version": "<hash-2>",
+  "base": "<hash-1>",
+  "title": "trim a",
+  "changes": {
+    "changed": 1,
+    "total": 2,
+    "lines": [
+      "clip a in point 0 -> 25"
+    ]
+  },
+  "suggested_from": {}
+}

@@ -1,0 +1,13 @@
+{
+  "cut": "main",
+  "version": "<hash-6>",
+  "reverts_to": "<hash-1>",
+  "message": "back to the import",
+  "changes": {
+    "changed": 1,
+    "total": 2,
+    "lines": [
+      "clip a in point 25 -> 0"
+    ]
+  }
+}

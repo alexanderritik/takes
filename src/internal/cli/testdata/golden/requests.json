@@ -1,0 +1,28 @@
+{
+  "requests": [
+    {
+      "cut": "kim",
+      "title": "trim a",
+      "status": "open",
+      "version": "<hash-2>",
+      "can_merge": true,
+      "conflicts": []
+    },
+    {
+      "cut": "lee",
+      "title": "trim a more",
+      "status": "open",
+      "version": "<hash-3>",
+      "can_merge": true,
+      "conflicts": []
+    },
+    {
+      "cut": "sam",
+      "title": "trim b",
+      "status": "open",
+      "version": "<hash-4>",
+      "can_merge": true,
+      "conflicts": []
+    }
+  ]
+}

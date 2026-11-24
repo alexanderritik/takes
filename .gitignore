@@ -1,5 +1,39 @@
-# What demo/run.sh makes
-demo/out/
+# Build and release: go build ./cmd/takes, and what src/release.sh makes
+/src/takes
+/src/takes.exe
+/src/dist/
 
-clips/
-docs/media/
+# Go test and profiling output
+*.test
+*.out
+*.prof
+coverage.*
+go.work
+go.work.sum
+
+# Internal design notes: roadmap, algorithms, benchmarks, comparison
+/src/docs/
+
+# Project stores, wherever takes runs; the demo and story.sh scripts
+# regenerate them
+.takes/
+
+# What demo/run.sh makes
+/demo/out/
+
+# Local footage, never committed: clips used for trying things out, and the
+# landing page's background reel
+/clips/
+/docs/media/
+
+# Secrets
+.env
+.env.*
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

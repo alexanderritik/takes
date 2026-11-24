@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library</title>
+<link rel="stylesheet" href="/takes/static/vendor/daisyui.css">
+<script src="/takes/static/vendor/tailwind.js"></script>
+<link rel="stylesheet" href="/takes/static/takes.css">
+</head>
+<body class="min-h-screen bg-base-200">
+<div id="nav"></div>
+<main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold">Library</h1>
+    <p class="opacity-60 mt-1">Every video this project has ever used. A video stays here for as long as any version plays it.</p>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="videos"></div>
+  <div class="text-sm opacity-60">To add a video, use it in an edit and send the edit for review. The video arrives with it.</div>
+</main>
+<script src="/takes/static/pretty.js"></script>
+<script src="/takes/static/takes.js"></script>
+<script>
+nav("library");
+
+const size = (bytes) => bytes > 1e6 ? (bytes / 1e6).toFixed(1) + " MB" : Math.round(bytes / 1e3) + " kB";
+
+api("library").then((lib) => {
+  setProject(lib.project);
+  P.setRate(lib.rate);
+  document.title = "Library · " + lib.project;
+  const box = document.getElementById("videos");
+  if (lib.videos.length === 0) {
+    box.replaceChildren(el("div", { class: "opacity-60" }, "No videos yet."));
+    return;
+  }
+  box.replaceChildren(...lib.videos.map((v) =>
+    el("div", { class: "card bg-base-100 shadow-sm" },
+      el("div", { class: "card-body gap-1 p-4" },
+        el("div", { class: "font-semibold truncate", title: v.src }, v.src),
+        el("div", { class: "text-sm opacity-60" }, [v.kind, v.length ? secs(v.length) : "length unknown", v.size ? size(v.size) : ""].filter(Boolean).join(" · ")),
+        el("div", { class: "text-sm mt-1" },
+          v.clips === 0 ? el("span", { class: "badge badge-ghost badge-sm" }, "not in the main cut")
+            : el("span", { class: "badge badge-outline badge-sm" }, `${v.clips} clip${v.clips === 1 ? "" : "s"} in the main cut · ${secs(v.used)}`))))));
+}).catch(showError);
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "usage",
+    "message": "serve runs until stopped and prints no JSON"
+  }
+}

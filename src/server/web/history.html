@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview</title>
+<link rel="stylesheet" href="/takes/static/vendor/daisyui.css">
+<script src="/takes/static/vendor/tailwind.js"></script>
+<link rel="stylesheet" href="/takes/static/takes.css">
+<link rel="stylesheet" href="/takes/static/overview.css">
+</head>
+<body class="overview">
+
+<header class="top">
+  <a href="/takes/" class="brand"><span class="dot"></span>Takes</a>
+  <span class="chip" id="project" hidden></span>
+  <nav class="links">
+    <a href="/takes/" class="active">Overview</a>
+    <a href="/takes/library">Library</a>
+    <a href="/takes/guide">Guide</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section>
+    <div class="eyebrow">Latest cut</div>
+    <div id="hero"></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Edit requests</div>
+    <div id="requests"></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">History</div>
+    <div class="timeline" id="history"></div>
+  </section>
+</div>
+
+<script src="/takes/static/pretty.js"></script>
+<script src="/takes/static/takes.js"></script>
+<script>
+// The overview. The hero is the latest cut, playing. Clip-level detail lives
+// inside a version in History, for whoever wants it — not up front.
+
+function hero(state) {
+  P.setRate(state.rate);
+  const updated = state.history && state.history.length ? state.history[0].time : null;
+  document.getElementById("hero").replaceChildren(
+    el("div", { class: "hero-frame" },
+      el("div", { class: "p-4 pb-24 bg-base-100" }, strip(state.clips)),
+      el("div", { class: "hero-scrim" },
+        el("div", { class: "hero-meta" },
+          el("div", { class: "min-w-0" },
+            el("div", { class: "hero-title" }, state.project),
+            el("div", { class: "hero-sub" },
+              el("span", {}, secs(state.length)),
+              updated && el("span", { class: "sep" }, "·"),
+              updated && el("span", {}, "updated " + ago(updated)),
+              el("span", { class: "sep" }, "·"),
+              el("span", { class: "mono" }, state.main.slice(0, 8))))))));
+}
+
+function statusClass(r) {
+  if (r.status === "closed") return ["done", "Closed"];
+  if (r.status !== "open") return ["done", "Combined"];
+  if (r.conflicts.length) return ["bad", "Conflict"];
+  return ["ok", "Ready"];
+}
+
+function drawRequests(state) {
+  const box = document.getElementById("requests");
+  if (state.requests.length === 0) {
+    box.replaceChildren(el("div", { class: "empty" },
+      "No edit requests yet. Edits sent from an editor or agent appear here for review."));
+    return;
+  }
+  const order = { open: 0, merged: 1, closed: 2 };
+  const requests = [...state.requests].sort((a, b) => order[a.status] - order[b.status]);
+  box.className = "reqs";
+  box.replaceChildren(...requests.map((r) => {
+    const [cls, label] = statusClass(r);
+    return el("a", { class: "req", href: "/takes/review?cut=" + encodeURIComponent(r.cut) },
+      avatar(r.cut),
+      el("div", { class: "req-body" },
+        el("div", { class: "req-title" }, r.title),
+        el("div", { class: "req-from" }, "from " + r.cut)),
+      el("span", { class: "req-status " + cls }, label));
+  }));
+}
+
+function drawHistory(state) {
+  // Just the commits — message, which cut, who and when. Nothing else.
+  const box = document.getElementById("history");
+  box.replaceChildren(...state.history.map((e) => {
+    const m = P.message(e.message);
+    const onMain = (e.cuts || []).includes("main");
+    return el("div", { class: "tl-row", "data-main": onMain || undefined },
+      el("span", { class: "tl-msg" }, m.text),
+      (e.cuts || []).map((c) => el("span", { class: "tl-tag" + (c === "main" ? " main" : "") }, c)),
+      el("span", { class: "tl-meta" }, who(e.author) + " · " + ago(e.time)));
+  }));
+}
+
+api("state").then((state) => {
+  setProject(state.project);
+  document.title = state.project + " · Takes";
+  hero(state);
+  drawRequests(state);
+  drawHistory(state);
+}).catch(showError);
+</script>
+</body>
+</html>

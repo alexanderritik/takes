@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "usage",
+    "message": "mcp runs until stdin closes and prints no JSON of its own"
+  }
+}

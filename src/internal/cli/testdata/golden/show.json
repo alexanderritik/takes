@@ -1,0 +1,31 @@
+{
+  "cut": "main",
+  "version": "<hash-2>",
+  "rate": "25",
+  "clips": [
+    {
+      "id": "a",
+      "track": "main",
+      "kind": "video",
+      "layer": 0,
+      "src": "tiny.mp4",
+      "start": 0,
+      "in": 25,
+      "out": 75
+    },
+    {
+      "id": "b",
+      "track": "main",
+      "kind": "video",
+      "layer": 0,
+      "src": "tiny.mp4",
+      "start": 50,
+      "in": 75,
+      "out": 150
+    }
+  ],
+  "tracks": [
+    "main"
+  ],
+  "length": 125
+}

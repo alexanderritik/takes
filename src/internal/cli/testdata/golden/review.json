@@ -1,0 +1,20 @@
+{
+  "cut": "kim",
+  "title": "trim a",
+  "status": "open",
+  "version": "<hash-2>",
+  "can_merge": true,
+  "conflicts": [],
+  "base": "<hash-1>",
+  "main": "<hash-1>",
+  "changes": {
+    "changed": 1,
+    "total": 2,
+    "lines": [
+      "clip a in point 0 -> 25"
+    ]
+  },
+  "length_now": 150,
+  "length_if_approved": 125,
+  "undone": []
+}

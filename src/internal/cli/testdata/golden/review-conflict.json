@@ -1,0 +1,30 @@
+{
+  "cut": "lee",
+  "title": "trim a more",
+  "status": "open",
+  "version": "<hash-3>",
+  "can_merge": false,
+  "conflicts": [
+    {
+      "kind": "property",
+      "clip": "a",
+      "property": "in",
+      "base": 0,
+      "ours": 25,
+      "theirs": 50,
+      "message": "clip a: in point changed to 25 and 50"
+    }
+  ],
+  "base": "<hash-1>",
+  "main": "<hash-2>",
+  "changes": {
+    "changed": 1,
+    "total": 2,
+    "lines": [
+      "clip a in point 0 -> 50"
+    ]
+  },
+  "length_now": 125,
+  "length_if_approved": null,
+  "undone": []
+}

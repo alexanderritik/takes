@@ -91,8 +91,6 @@ approves, and melt renders the result.
 
 ## Licence
 
-Free to evaluate, including inside a company, and free for personal and
-non-commercial use. Using Takes in a commercial product, service or
-production work needs a licence: ask through
-[issues](https://github.com/alexanderritik/takes/issues). See
-[LICENSE](LICENSE).
+[Apache-2.0](LICENSE): use it, change it and ship it inside your own
+product, commercial or not. The source is in [src/](src/). The sample
+footage is not covered; see [NOTICE](NOTICE).

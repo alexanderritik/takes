@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "invalid",
+    "message": "not a timeline: broken JSON at byte 1: unexpected end of JSON input"
+  }
+}

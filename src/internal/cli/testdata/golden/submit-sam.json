@@ -1,0 +1,14 @@
+{
+  "cut": "sam",
+  "version": "<hash-4>",
+  "base": "<hash-1>",
+  "title": "trim b",
+  "changes": {
+    "changed": 1,
+    "total": 2,
+    "lines": [
+      "clip b in point 75 -> 100"
+    ]
+  },
+  "suggested_from": {}
+}

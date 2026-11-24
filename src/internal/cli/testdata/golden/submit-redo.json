@@ -1,0 +1,14 @@
+{
+  "cut": "lee",
+  "version": "<hash-7>",
+  "base": "<hash-6>",
+  "title": "trim a more, on main",
+  "changes": {
+    "changed": 1,
+    "total": 2,
+    "lines": [
+      "clip a in point 0 -> 50"
+    ]
+  },
+  "suggested_from": {}
+}

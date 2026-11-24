@@ -25,7 +25,7 @@ out="$here/out"
 rm -rf "$out"
 mkdir -p "$out/media"
 cp "$here/project.mlt" "$out/"
-cp "$here/media/aladdin.mp4" "$here/media/princess.mp4" "$out/media/"
+cp "$here/../src/testdata/aladdin/aladdin.mp4" "$here/../src/testdata/aladdin/princess.mp4" "$out/media/"
 takes() { "$bin" -C "$out" "$@"; }
 
 say "1. The editor's project, rendered by melt as it is now."

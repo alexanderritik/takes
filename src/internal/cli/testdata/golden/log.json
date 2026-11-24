@@ -1,0 +1,60 @@
+{
+  "versions": [
+    {
+      "hash": "<hash-5>",
+      "parents": [
+        "<hash-4>",
+        "<hash-2>"
+      ],
+      "author": "sam",
+      "message": "update sam with main",
+      "time": "<time>",
+      "cuts": [
+        "sam"
+      ]
+    },
+    {
+      "hash": "<hash-4>",
+      "parents": [
+        "<hash-1>"
+      ],
+      "author": "sam",
+      "message": "trim b",
+      "time": "<time>",
+      "cuts": []
+    },
+    {
+      "hash": "<hash-3>",
+      "parents": [
+        "<hash-1>"
+      ],
+      "author": "lee",
+      "message": "trim a more",
+      "time": "<time>",
+      "cuts": [
+        "lee"
+      ]
+    },
+    {
+      "hash": "<hash-2>",
+      "parents": [
+        "<hash-1>"
+      ],
+      "author": "kim",
+      "message": "trim a",
+      "time": "<time>",
+      "cuts": [
+        "kim",
+        "main"
+      ]
+    },
+    {
+      "hash": "<hash-1>",
+      "parents": [],
+      "author": "import",
+      "message": "import timeline",
+      "time": "<time>",
+      "cuts": []
+    }
+  ]
+}

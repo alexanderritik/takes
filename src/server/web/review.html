@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review</title>
+<link rel="stylesheet" href="/takes/static/vendor/daisyui.css">
+<script src="/takes/static/vendor/tailwind.js"></script>
+<link rel="stylesheet" href="/takes/static/takes.css">
+</head>
+<body class="min-h-screen bg-base-200">
+<div id="nav"></div>
+<main class="max-w-5xl mx-auto px-4 py-8 space-y-8" id="page"></main>
+<script src="/takes/static/pretty.js"></script>
+<script src="/takes/static/takes.js"></script>
+<script>
+// The review page: watch the cut before and after. Approving is the only
+// thing it can do.
+nav("overview");
+const cut = new URLSearchParams(location.search).get("cut");
+
+function side(title, note, part) {
+  return el("div", { class: "card bg-base-100 shadow-sm side" },
+    el("div", { class: "card-body gap-3" },
+      el("h3", { class: "font-semibold" }, title, " ", el("span", { class: "font-normal opacity-60" }, note)),
+      strip(part.clips, part.marks),
+      el("div", { class: "text-sm opacity-60" }, secs(part.length))));
+}
+
+async function draw() {
+  const page = document.getElementById("page");
+  const r = await api("review?cut=" + encodeURIComponent(cut));
+  P.setRate(r.rate);
+  const open = r.request.status === "open";
+  const blocked = r.conflicts.length > 0;
+  document.title = "Review · " + r.request.title;
+
+  const approve = el("button", { class: "btn btn-primary primary", disabled: blocked,
+    onclick: async () => {
+      approve.disabled = true;
+      try {
+        await post("approve?cut=" + encodeURIComponent(cut));
+        await draw();
+      } catch (err) {
+        showError(err.code === "conflict"
+          ? new Error("It now conflicts with main: " + err.conflicts.map((c) => P.pretty(c.message)).join("; "))
+          : err);
+        approve.disabled = false;
+      }
+    } }, "Approve and combine");
+
+  const status = !open ? el("span", { class: "badge badge-ghost badge-lg pill" }, r.request.status === "closed" ? "Closed" : "Combined")
+    : blocked ? el("span", { class: "badge badge-error badge-lg pill conflict" }, "Conflict")
+    : el("span", { class: "badge badge-success badge-lg pill ok" }, "Can combine");
+
+  page.replaceChildren(...kids(
+    el("div", {},
+      el("a", { href: "/takes/", class: "link link-hover text-sm opacity-60" }, "← Overview"),
+      el("div", { class: "flex flex-wrap items-start gap-4 mt-2" },
+        avatar(r.request.cut),
+        el("div", { class: "flex-1 min-w-0" },
+          el("h1", { class: "text-2xl font-bold leading-tight" }, r.request.title),
+          el("p", { class: "opacity-60 mt-1" }, "from ", el("strong", {}, r.request.cut),
+            open ? " · compared with main as it is now" : " · already part of main")),
+        status)),
+
+    blocked && el("div", { role: "alert", class: "alert alert-error items-start banner conflict" },
+      el("div", { class: "grid gap-2" },
+        el("div", { class: "font-semibold" }, "This cannot be combined with main as it is now."),
+        changeList(r.conflicts.map((c) => c.message), "conflicts"),
+        el("div", { class: "text-sm" }, "Someone has to change one side. Revise this cut in your editor and send it again."))),
+
+    el("section", {},
+      el("h2", { class: "font-semibold mb-2" }, "What it changes"),
+      r.changes.length ? changeList(r.changes) : el("p", { class: "opacity-60" }, "Nothing.")),
+
+    el("section", {},
+      el("div", { class: "grid gap-4 md:grid-cols-2 sides" },
+        side("Before", open ? "main as it is now" : "where it started", r.before),
+        side("After", !open ? "this cut" : blocked ? "this cut alone, not combined" : "main with this combined", r.after))),
+
+    open && el("div", { class: "flex flex-wrap gap-3" }, approve)));
+}
+
+api("state").then((state) => setProject(state.project)).catch(() => {});
+draw().catch(showError);
+</script>
+</body>
+</html>

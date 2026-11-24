@@ -1,0 +1,146 @@
+/* Overview — a quiet, futuristic surface, light. The latest cut plays as the
+   hero; everything else is kept minimal. Loaded after takes.css, so it wins. */
+
+:root {
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --panel-2: #eef1f6;
+  --line: rgba(15, 17, 21, 0.10);
+  --line-bright: rgba(15, 17, 21, 0.22);
+  --text: #11131a;
+  --dim: rgba(17, 19, 26, 0.58);
+  --faint: rgba(17, 19, 26, 0.38);
+  --a1: #6366f1; /* indigo */
+  --a2: #14b8a6; /* teal */
+  --accent: linear-gradient(120deg, var(--a1), var(--a2));
+  --ok: #0d9488;
+  --warn: #b45309;
+  --bad: #dc2626;
+}
+
+html { scroll-behavior: smooth; }
+
+body.overview {
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(99, 102, 241, 0.08), transparent 60%),
+    radial-gradient(800px 480px at 92% -4%, rgba(20, 184, 166, 0.07), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace; }
+
+/* ---- top bar ---- */
+.top {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px clamp(16px, 5vw, 40px);
+  background: rgba(247, 248, 250, 0.72);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; letter-spacing: -0.02em; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand .dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); margin-right: 8px; vertical-align: middle;
+  box-shadow: 0 0 12px rgba(20, 184, 166, 0.55);
+}
+.chip {
+  font-size: 0.72rem; letter-spacing: 0.04em; color: var(--dim);
+  border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px;
+}
+.top .links { margin-left: auto; display: flex; gap: 4px; }
+.top .links a {
+  font-size: 0.82rem; color: var(--dim); text-decoration: none;
+  padding: 7px 13px; border-radius: 99px; transition: color .15s, background .15s;
+}
+.top .links a:hover { color: var(--text); background: var(--panel-2); }
+.top .links a.active { color: var(--text); background: var(--panel-2); }
+
+/* ---- layout ---- */
+.wrap { max-width: 1040px; margin: 0 auto; padding: clamp(20px, 4vw, 44px) clamp(16px, 5vw, 40px) 80px; }
+.eyebrow {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--faint); margin: 0 0 14px;
+}
+.eyebrow::before {
+  content: ""; width: 14px; height: 1px; background: var(--accent); display: inline-block;
+}
+section + section { margin-top: 56px; }
+
+/* ---- hero video ---- */
+.hero-frame {
+  position: relative; border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--line);
+  background: #000;
+  box-shadow: 0 30px 80px -42px rgba(79, 70, 229, 0.30), 0 1px 0 rgba(255,255,255,0.6) inset;
+}
+.hero-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.hero-scrim {
+  position: absolute; inset: auto 0 0 0; pointer-events: none;
+  padding: 64px 26px 22px;
+  background: linear-gradient(transparent, rgba(6, 8, 14, 0.82));
+}
+.hero-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; pointer-events: auto; }
+.hero-title { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 680; letter-spacing: -0.02em; margin: 2px 0 6px; color: #fff; }
+.hero-sub { font-size: 0.86rem; color: rgba(255,255,255,0.82); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.hero-sub .sep { color: rgba(255,255,255,0.5); }
+
+/* ---- request cards ---- */
+.reqs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.req {
+  display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit;
+  padding: 16px 18px; border-radius: 14px;
+  background: var(--panel); border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(15,17,21,0.04);
+  transition: transform .18s ease, border-color .18s, box-shadow .18s;
+}
+.req:hover { transform: translateY(-2px); border-color: var(--line-bright); box-shadow: 0 10px 26px -16px rgba(15,17,21,0.25); }
+.req .req-body { flex: 1; min-width: 0; }
+.req .req-title { font-weight: 600; font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.req .req-from { font-size: 0.78rem; color: var(--dim); margin-top: 2px; }
+.req-status { font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.req-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); box-shadow: 0 0 10px currentColor; }
+.req-status.ok { color: var(--ok); }
+.req-status.bad { color: var(--bad); }
+.req-status.done { color: var(--faint); }
+.empty { color: var(--dim); font-size: 0.9rem; padding: 22px; border: 1px dashed var(--line); border-radius: 14px; }
+
+/* ---- history timeline (plain commit rows, nothing else) ---- */
+.timeline { position: relative; margin-left: 6px; padding-left: 26px; }
+.timeline::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
+.tl-row {
+  position: relative;
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 11px 6px;
+}
+.tl-row::before { /* node on the line */
+  content: ""; position: absolute; left: -26px; top: 16px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--line-bright);
+}
+.tl-row[data-main]::before { background: var(--accent); border-color: transparent; box-shadow: 0 0 10px rgba(20,184,166,0.5); }
+.tl-msg { font-weight: 550; }
+.tl-meta { font-size: 0.8rem; color: var(--dim); margin-left: auto; white-space: nowrap; }
+.tl-tag {
+  font-size: 0.66rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--dim);
+  border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; margin-left: 2px;
+}
+.tl-tag.main { color: #fff; background: var(--accent); border-color: transparent; font-weight: 700; }
+
+/* make the shared edit form fit the hero scrim (sits over the dark video) */
+.overview .join .input {
+  background: #fff; border: 1px solid rgba(255,255,255,0.65); color: #11131a;
+  border-radius: 99px 0 0 99px; height: 2.4rem;
+}
+.overview .join .input::placeholder { color: var(--faint); }
+.overview .join .btn.primary {
+  background: var(--accent); color: #fff; border: 0; font-weight: 650;
+  border-radius: 0 99px 99px 0; height: 2.4rem;
+}
+.overview .join .btn.primary:hover { filter: brightness(1.06); }
+
+.overview .loading { color: var(--dim); }

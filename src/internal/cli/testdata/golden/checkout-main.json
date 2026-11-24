@@ -1,0 +1,26 @@
+{
+  "base": "<hash-6>",
+  "rate": "25",
+  "clips": [
+    {
+      "id": "a",
+      "track": "main",
+      "kind": "video",
+      "layer": 0,
+      "src": "tiny.mp4",
+      "start": 0,
+      "in": 0,
+      "out": 75
+    },
+    {
+      "id": "b",
+      "track": "main",
+      "kind": "video",
+      "layer": 0,
+      "src": "tiny.mp4",
+      "start": 75,
+      "in": 75,
+      "out": 150
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "not_found",
+    "message": "sam's request was closed; submit to sam again to open it again"
+  }
+}
