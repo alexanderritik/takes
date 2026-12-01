@@ -89,6 +89,10 @@ and how conflicts are reported. Add `--json` to any command.
 MLT project (the format Shotcut and Kdenlive save) over MCP, a person
 approves, and melt renders the result.
 
+## MCP Platform
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/alexanderritik-takes-x9u3ef?v=aed9800f7bcb659d3273c01ec89af524)](https://m8ven.ai/mcp/alexanderritik-takes-x9u3ef?s=readme)
+
 ## Licence
 
 [Apache-2.0](LICENSE): use it, change it and ship it inside your own
